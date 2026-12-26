@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧧 新年快乐 — Новогодний урок китайского</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c8102e; --red-deep:#8e0c21; --gold:#f6c445; --gold-light:#ffe9a8;
+  --paper:#fff8ec; --ink:#3d2023;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Manrope',sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(246,196,69,.18), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(200,16,46,.25), transparent 45%),
+    linear-gradient(160deg,#6d0619 0%, #a50e2d 55%, #7a0820 100%);
+  color:var(--paper);
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Noto Serif SC','Manrope',serif}
+.chinese{font-family:'Noto Serif SC',serif}
+
+/* ---- floating lanterns & clouds ---- */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.lantern{position:absolute;top:-90px;animation:sway 6s ease-in-out infinite;transform-origin:top center;font-size:44px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));opacity:.9}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.cloud{position:absolute;opacity:.12;font-size:60px;animation:drift 40s linear infinite}
+@keyframes drift{from{left:-15%}to{left:110%}}
+
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px 80px}
+
+/* ---- hero ---- */
+header{text-align:center;padding:90px 20px 50px}
+.hero-chinese{
+  font-size:clamp(70px,14vw,150px);font-weight:900;line-height:1.1;
+  background:linear-gradient(180deg,#fff3c4,#f6c445 60%,#d99b1d);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 8px 40px rgba(0,0,0,.25);
+  animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{from{filter:drop-shadow(0 0 12px rgba(246,196,69,.35))}to{filter:drop-shadow(0 0 30px rgba(246,196,69,.7))}}
+.hero-sub{font-size:clamp(20px,4vw,34px);font-weight:800;letter-spacing:2px;margin-top:10px}
+.hero-pinyin{color:var(--gold);letter-spacing:6px;font-size:18px;margin-top:8px}
+.hero-ru{opacity:.85;margin-top:14px;font-size:17px;max-width:640px;margin-left:auto;margin-right:auto}
+
+/* ---- nav ---- */
+nav{position:sticky;top:12px;z-index:50;margin:20px auto 40px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav a{
+  text-decoration:none;color:var(--gold-light);font-weight:700;font-size:13px;
+  padding:9px 16px;border-radius:999px;border:1px solid rgba(246,196,69,.45);
+  background:rgba(60,4,16,.65);backdrop-filter:blur(8px);transition:.25s;
+}
+nav a:hover{background:var(--gold);color:var(--red-deep);transform:translateY(-2px)}
+
+/* ---- section cards ---- */
+section{
+  background:var(--paper);color:var(--ink);border-radius:24px;
+  padding:38px 34px;margin-bottom:42px;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+  border:1px solid rgba(246,196,69,.5);
+  opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;
+}
+section.visible{opacity:1;transform:none}
+section::before{
+  content:attr(data-num);position:absolute;top:-22px;left:26px;
+  background:var(--red);color:var(--gold-light);font-weight:800;
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:18px;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.3);
+}
+section h2{font-size:26px;margin-bottom:4px;color:var(--red-deep)}
+.sec-title-ch{color:var(--red);font-size:20px;letter-spacing:3px;margin-bottom:14px}
+.goal{
+  display:inline-block;background:#fdeeda;color:#8a5a13;border-radius:10px;
+  padding:8px 14px;font-weight:700;font-size:14px;margin-bottom:20px;
+}
+
+/* ---- vocab cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{
+  background:#fff;border:1px solid #f0ddba;border-radius:16px;padding:20px;
+  transition:.25s;cursor:pointer;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 14px 30px rgba(200,16,46,.18)}
+.card .hz{font-size:44px;font-weight:900;color:var(--red);font-family:'Noto Serif SC',serif}
+.card .py{color:#a8791f;font-weight:700;margin-top:4px;letter-spacing:1px}
+.card .ru{margin-top:6px;color:#5a3a3e;font-size:15px}
+.card .stamp{
+  position:absolute;right:12px;top:12px;width:34px;height:34px;border:2px solid var(--red);
+  border-radius:8px;color:var(--red);font-size:16px;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif SC',serif;opacity:.65;transform:rotate(8deg);
+}
+.card.flipped .hz{transform:scale(1.15)}
+.card .hz{transition:.3s;display:inline-block}
+
+/* fú calligraphy block */
+.fu-box{
+  margin-top:22px;background:linear-gradient(135deg,#8e0c21,#c8102e);border-radius:16px;
+  padding:26px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;color:var(--paper);
+}
+.fu-char{
+  font-family:'Noto Serif SC',serif;font-size:110px;font-weight:900;color:var(--red-deep);
+  background:radial-gradient(circle,#ffe9a8,#f6c445);width:170px;height:170px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 20px rgba(142,12,33,.4);transform:rotate(0deg);transition:.5s;cursor:pointer;
+}
+.fu-char.upside{transform:rotate(180deg)}
+.fu-tip{flex:1;min-width:240px}
+.fu-tip h3{color:var(--gold-light);margin-bottom:8px}
+.fu-tip .wordplay{
+  margin-top:10px;background:rgba(255,255,255,.12);border-left:4px solid var(--gold);
+  padding:10px 14px;border-radius:0 10px 10px 0;font-size:14px;
+}
+
+/* ---- tasks ---- */
+.task{
+  display:flex;gap:14px;margin-top:12px;background:#fff;border:1px dashed #e3c98f;
+  border-radius:12px;padding:14px 16px;
+}
+.task .ico{font-size:26px}
+.task b{color:var(--red-deep)}
+.phrase{
+  background:linear-gradient(90deg,#c8102e,#e0432b);color:#fff;border-radius:14px;
+  padding:16px 20px;margin-top:16px;font-size:20px;font-weight:800;letter-spacing:2px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  box-shadow:0 8px 20px rgba(200,16,46,.3);
+}
+.phrase small{font-weight:600;opacity:.9;letter-spacing:0}
+
+/* steps */
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.step{
+  flex:1;min-width:150px;background:#fff;border:1px solid #f0ddba;border-radius:14px;
+  padding:16px;text-align:center;transition:.25s;
+}
+.step:hover{transform:translateY(-4px);border-color:var(--gold)}
+.step .hz{font-size:40px;font-weight:900;color:var(--red);font-family:'Noto Serif SC',serif}
+.step .py{color:#a8791f;font-weight:700;font-size:13px;margin:4px 0}
+.step .ru{font-size:14px;color:#5a3a3e}
+.step .n{
+  display:inline-block;background:var(--gold);color:var(--red-deep);border-radius:50%;
+  width:24px;height:24px;line-height:24px;font-weight:800;font-size:13px;margin-bottom:6px;
+}
+
+/* legend */
+.legend{
+  background:#fff4f0;border-radius:14px;padding:18px;margin-top:14px;
+  border-left:5px solid var(--red);font-size:15px;line-height:1.65;
+}
+.legend b{color:var(--red)}
+.roleplay{margin-top:14px;display:grid;gap:10px}
+.role{
+  background:#fff;border:1px solid #f0ddba;border-radius:12px;padding:12px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.role .badge{font-size:26px}
+.role b{color:var(--red-deep)}
+
+/* card making */
+.wish-card{
+  margin:18px auto 0;max-width:420px;background:linear-gradient(160deg,#b30f2e,#7a0820);
+  border:4px solid var(--gold);border-radius:18px;padding:30px;text-align:center;color:var(--paper);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);transform:rotate(-1.5deg);transition:.4s;
+}
+.wish-card:hover{transform:rotate(0deg) scale(1.03)}
+.wish-card .big{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:900;color:var(--gold-light);line-height:1.5}
+.wish-card .tr{opacity:.85;margin-top:10px;font-size:14px}
+.wish-card .fu-mini{font-size:46px;color:var(--gold);margin-top:12px}
+
+/* tea */
+.tea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.tea-item{background:#fff;border:1px solid #f0ddba;border-radius:14px;padding:16px}
+.tea-item .hz{font-size:30px;color:var(--red);font-weight:900;font-family:'Noto Serif SC',serif}
+.tea-item .py{color:#a8791f;font-size:13px;font-weight:700;margin:2px 0 6px}
+.tea-item .ru{font-size:14px;color:#5a3a3e}
+
+/* quiz */
+.quiz-q{background:#fff;border:1px solid #f0ddba;border-radius:14px;padding:16px;margin-top:12px}
+.quiz-q p{font-weight:800;margin-bottom:10px;color:var(--red-deep)}
+.quiz-q button{
+  display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:10px;
+  border:1.5px solid #e8d5ac;background:#fffdf7;cursor:pointer;font-family:inherit;font-size:14px;transition:.2s;
+}
+.quiz-q button:hover{border-color:var(--gold);background:#fff6dd}
+.quiz-q button.correct{background:#e6f7e9;border-color:#3aa655;color:#1e6b34;font-weight:700}
+.quiz-q button.wrong{background:#fdeaea;border-color:#d33;color:#a12;font-weight:700}
+.quiz-score{margin-top:14px;font-weight:800;color:var(--red-deep)}
+
+/* confetti */
+.confetti{position:fixed;top:-10px;font-size:18px;animation:fall linear forwards;z-index:99;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+footer{text-align:center;padding:40px 20px 30px;color:var(--gold-light);opacity:.9}
+footer .big-fu{font-size:64px;font-family:'Noto Serif SC',serif;color:var(--gold)}
+
+@media(max-width:640px){
+  section{padding:30px 20px}
+  .fu-char{width:130px;height:130px;font-size:80px}
+}
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky"></div>
+
+<main>
+<header>
+  <div class="hero-chinese">新年快乐</div>
+  <div class="hero-sub">С Новым годом по-китайски!</div>
+  <div class="hero-pinyin">Xīnnián kuàilè · 恭喜发财</div>
+  <p class="hero-ru">Интерактивный новогодний урок китайского языка: словарь, игры, легенда о Няне, открытки и чайная церемония. Прокручивайте и изучайте!</p>
+</header>
+
+<nav>
+  <a href="#s1">1 · Словарь</a>
+  <a href="#s2">2 · Красные конверты</a>
+  <a href="#s3">3 · Пельмени</a>
+  <a href="#s4">4 · Сказка о Нянь</a>
+  <a href="#s5">5 · Открытка</a>
+  <a href="#s6">6 · Чайная церемония</a>
+  <a href="#quiz">🎁 Мини-тест</a>
+</nav>
+
+<!-- 1 -->
+<section id="s1" data-num="1">
+  <h2>Новогодний словарь и иероглифы</h2>
+  <div class="sec-title-ch">新年词汇 · xīnnián cíhuì</div>
+  <span class="goal">🎯 Цель: выучить лексику, связанную с праздником</span>
+  <div class="grid">
+    <div class="card"><span class="stamp">词</span><div class="hz">新年</div><div class="py">xīnnián</div><div class="ru">Новый год</div></div>
+    <div class="card"><span class="stamp">词</span><div class="hz">快乐</div><div class="py">kuàilè</div><div class="ru">счастливый, весёлый</div></div>
+    <div class="card"><span class="stamp">词</span><div class="hz">恭喜</div><div class="py">gōngxǐ</div><div class="ru">поздравляю!</div></div>
+    <div class="card"><span class="stamp">词</span><div class="hz">红包</div><div class="py">hóngbāo</div><div class="ru">красный конверт с деньгами</div></div>
+    <div class="card"><span class="stamp">词</span><div class="hz">饺子</div><div class="py">jiǎozi</div><div class="ru">пельмени</div></div>
+    <div class="card"><span class="stamp">词</span><div class="hz">春联</div><div class="py">chūnlián</div><div class="ru">новогодние парные надписи</div></div>
+  </div>
+
+  <div class="fu-box">
+    <div class="fu-char" id="fuChar" title="Нажмите, чтобы перевернуть!">福</div>
+    <div class="fu-tip">
+      <h3>Практика каллиграфии ✍️</h3>
+      Напишите иероглиф <b>福</b> (fú — счастье) кистью или маркером на красной бумаге.
+      <div class="wordplay">💡 Почему его вешают вверх ногами? 福 «вверх ногами» читается как «福到了» — «счастье пришло» (倒 dào «вверх ногами» рифмуется со 到 dào «прибыло»). Нажмите на иероглиф слева — он перевернётся!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2" data-num="2">
+  <h2>Красные конверты — игра 红包</h2>
+  <div class="sec-title-ch">红包游戏 · hóngbāo yóuxì</div>
+  <span class="goal">🎯 Цель: отработать фразы поздравления</span>
+  <div class="task"><span class="ico">🧧</span><div>Сделайте простые <b>красные конверты</b> из бумаги (или используйте красные стикеры).</div></div>
+  <div class="task"><span class="ico">📝</span><div>Положите внутрь <b>задания</b>: сказать «С Новым годом!» (新年快乐!), назвать 3 слова на тему праздника или спеть песенку.</div></div>
+  <div class="task"><span class="ico">🔑</span><div>Ученик «открывает» конверт, выполняет задание вслух по-китайски — и получает конверт себе!</div></div>
+  <div class="phrase">
+    <span>Фраза-пароль: 恭喜发财</span>
+    <small>gōngxǐ fācái — «Поздравляю и желаю богатства!» 🎉</small>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3" data-num="3">
+  <h2>Новогодние пельмени 饺子</h2>
+  <div class="sec-title-ch">包饺子 · bāo jiǎozi</div>
+  <span class="goal">🎯 Цель: познакомить с традицией лепки пельменей</span>
+  <div class="legend">
+    В Китае на Новый год семьями лепят <b>饺子 (jiǎozi)</b> — пельмени, похожие на древние серебряные слитки (元宝 yuánbǎo). Говорят: чем больше пельменей слепишь в праздник, тем больше богатства придёт в новом году!
+  </div>
+  <p style="margin-top:18px;font-weight:700;color:var(--red-deep)">Слепите пельмени из пластилина или бумаги, подписывая каждый этап по-китайски:</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div class="hz">皮</div><div class="py">pí</div><div class="ru">тесто</div></div>
+    <div class="step"><span class="n">2</span><div class="hz">馅</div><div class="py">xiàn</div><div class="ru">начинка</div></div>
+    <div class="step"><span class="n">3</span><div class="hz">包</div><div class="py">bāo</div><div class="ru">лепить, заворачивать</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4" data-num="4">
+  <h2>Сказка о Нянь 年的传说</h2>
+  <div class="sec-title-ch">年兽的故事 · nián shòu de gùshi</div>
+  <span class="goal">🎯 Цель: культурный контекст — драматизация</span>
+  <div class="legend">
+    Давным-давно жило чудовище <b>年 (Nián)</b>. Каждую зиму оно выходило из моря и пугало людей. Но у Няна было <b>две слабости</b>: он боялся <b>красного цвета</b> и <b>громкого шума</b>! Тогда жители надели красные одежды, расклеили красные надписи и запустили хлопушки и фейерверки — и Нянь больше никогда не вернулся. <b>Именно поэтому</b> на Новый год в Китае вешают красное и запускают салюты! 🧨
+  </div>
+  <div class="roleplay">
+    <div class="role"><span class="badge">🐉</span><div><b>Ученик 1 — Нянь (年):</b> рычит, крадётся, в конце «разбегается» от шума!</div></div>
+    <div class="role"><span class="badge">🧣</span><div><b>Ученики 2–4 — жители:</b> машут красными лентами и ленточками 春联.</div></div>
+    <div class="role"><span class="badge">🎆</span><div><b>Все вместе:</b> громко хлопают в ладоши (хлопушки!) и кричат 新年快乐!</div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5" data-num="5">
+  <h2>Открытка-пожелание 贺卡</h2>
+  <div class="sec-title-ch">做贺卡 · zuò hèkǎ</div>
+  <span class="goal">🎯 Цель: письменная практика</span>
+  <div class="task"><span class="ico">✂️</span><div>Сделайте открытку из красной и золотой бумаги.</div></div>
+  <div class="task"><span class="ico">✍️</span><div>Напишите внутри пожелание по-китайски (как на образце ниже).</div></div>
+  <div class="task"><span class="ico">🐲</span><div>Добавьте иероглиф 福 и нарисуйте дракона или фонарики.</div></div>
+  <div class="wish-card">
+    <div class="big">新年快乐，<br>万事如意！</div>
+    <div class="tr">Xīnnián kuàilè, wànshì rúyì!<br>«С Новым годом, пусть всё будет по-вашему!»</div>
+    <div class="fu-mini">福</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6" data-num="6">
+  <h2>Чайная церемония по-новогоднему 茶</h2>
+  <div class="sec-title-ch">新年喝茶 · xīnnián hē chá</div>
+  <span class="goal">🎯 Цель: расслабиться и поговорить</span>
+  <div class="grid">
+    <div class="tea-item"><div class="hz">茶</div><div class="py">chá</div><div class="ru">чай — символ гостеприимства и уважения</div></div>
+    <div class="tea-item"><div class="hz">家人</div><div class="py">jiārén</div><div class="ru">семья — новогодний ужин собирает всех родных</div></div>
+    <div class="tea-item"><div class="hz">团圆</div><div class="py">tuányuán</div><div class="ru">воссоединение — главный смысл праздника</div></div>
+  </div>
+  <div class="task"><span class="ico">🍵</span><div>Заварите чай (можно с имбирём или мандарином 🍊) и расскажите о традиции семейных новогодних ужинов.</div></div>
+  <div class="task"><span class="ico">🗣️</span><div>Каждый ученик по очереди говорит по-китайски, что он будет делать на Новый год, используя конструкцию <b>我要…</b> (wǒ yào — «я буду…»).</div></div>
+  <div class="steps">
+    <div class="step"><div class="hz">我要</div><div class="py">wǒ yào chī jiǎozi</div><div class="ru">«Я буду есть пельмени» 我要吃饺子</div></div>
+    <div class="step"><div class="hz">我要</div><div class="py">wǒ yào qù Běijīng</div><div class="ru">«Я поеду в Пекин» 我要去北京</div></div>
+    <div class="step"><div class="hz">我要</div><div class="py">wǒ yào shuìjiào</div><div class="ru">«Я буду спать» 我要睡觉 😴</div></div>
+  </div>
+</section>
+
+<!-- quiz -->
+<section id="quiz" data-num="🎁">
+  <h2>Мини-тест: проверь себя!</h2>
+  <div class="sec-title-ch">小测验 · xiǎo cèyàn</div>
+  <div class="quiz-q" data-answer="1">
+    <p>1. Как по-китайски «С Новым годом!»?</p>
+    <button>万事如意</button>
+    <button>新年快乐</button>
+    <button>恭喜发财</button>
+  </div>
+  <div class="quiz-q" data-answer="2">
+    <p>2. Что такое 红包 (hóngbāo)?</p>
+    <button>пельмени</button>
+    <button>фонарик</button>
+    <button>красный конверт с деньгами</button>
+  </div>
+  <div class="quiz-q" data-answer="0">
+    <p>3. Чего боялось чудовище Нянь (年)?</p>
+    <button>красного цвета и шума</button>
+    <button>воды и холода</button>
+    <button>кошек и собак</button>
+  </div>
+  <div class="quiz-q" data-answer="1">
+    <p>4. Иероглиф 福 вешают вверх ногами, потому что…</p>
+    <button>так его легче нарисовать</button>
+    <button>это игра слов «счастье пришло»</button>
+    <button>красная краска не стекает</button>
+  </div>
+  <div class="quiz-q" data-answer="2">
+    <p>5. Какая конструкция означает «я буду…»?</p>
+    <button>我是…</button>
+    <button>我有…</button>
+    <button>我要…</button>
+  </div>
+  <div class="quiz-score" id="score"></div>
+</section>
+
+<footer>
+  <div class="big-fu">福</div>
+  <p>恭喜发财，万事如意! · Поздравляю с праздником и желаю исполнения всех желаний! 🧧</p>
+  <p style="margin-top:8px;opacity:.7;font-size:13px">💡 Совет: выберите 3–4 блока на один урок, а остальные оставьте на следующий — так материал усвоится лучше.</p>
+</footer>
+</main>
+
+<script>
+// floating lanterns
+const sky=document.getElementById('sky');
+const items=['🏮','🏮','🏮','☁️','🎐','🏮','☁️'];
+items.forEach((t,i)=>{
+  const el=document.createElement('span');
+  el.className=t==='☁️'?'cloud':'lantern';
+  el.textContent=t;
+  el.style.left=(5+i*14)+'%';
+  el.style.animationDelay=(i*0.9)+'s';
+  el.style.animationDuration=t==='☁️'?'45s':(5+i%3)+'s';
+  el.style.fontSize=t==='☁️'?'70px':(36+((i*13)%28))+'px';
+  sky.appendChild(el);
+});
+
+// reveal sections
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+
+// fu flip
+document.getElementById('fuChar').addEventListener('click',function(){this.classList.toggle('upside');});
+
+// vocab card tap
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('flipped');}));
+
+// quiz
+let answered=0,right=0;
+document.querySelectorAll('.quiz-q').forEach(q=>{
+  const ans=+q.dataset.answer;
+  q.querySelectorAll('button').forEach((b,i)=>{
+    b.addEventListener('click',()=>{
+      if(q.dataset.done)return;q.dataset.done=1;
+      b.classList.add(i===ans?'correct':'wrong');
+      if(i===ans){right++;confetti();}else{q.querySelectorAll('button')[ans].classList.add('correct');}
+      answered++;
+      const s=document.getElementById('score');
+      s.textContent=`Верно: ${right} из ${answered}`+(answered===5?(right===5?' — 太棒了! Отличный результат! 🎉':' — 加油! Попробуйте ещё раз!'):'');
+    });
+  });
+});
+function confetti(){
+  const em=['🧧','🎉','🏮','✨','🐉'];
+  for(let i=0;i<26;i++){
+    const p=document.createElement('span');
+    p.className='confetti';p.textContent=em[i%em.length];
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(2+Math.random()*2.5)+'s';
+    p.style.animationDelay=(Math.random()*0.5)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),5200);
+  }
+}
+</script>
+</body>
+</html>
